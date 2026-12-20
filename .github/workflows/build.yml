@@ -10,16 +10,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: dtolnay/rust-toolchain@nightly
+      # Leptos 0.7 uses nightly const generics that changed in later Rust releases.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2025-02-20
+          targets: wasm32-unknown-unknown
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Install wasm32 target
-        run: rustup target add wasm32-unknown-unknown
-
+      # This CLI locks wasm-bindgen-cli-support to the app's wasm-bindgen 0.2.96.
       - name: Install Cargo leptos
-        run: cargo install cargo-leptos
+        run: cargo install cargo-leptos --version '=0.2.22' --locked
 
       - name: Build
         run: cargo leptos build
