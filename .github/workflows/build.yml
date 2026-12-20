@@ -19,9 +19,9 @@ jobs:
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
 
-      # Match the CLI in flake.nix and use its published dependency lockfile.
+      # This CLI locks wasm-bindgen-cli-support to the app's wasm-bindgen 0.2.96.
       - name: Install Cargo leptos
-        run: cargo install cargo-leptos --version '=0.2.28' --locked
+        run: cargo install cargo-leptos --version '=0.2.22' --locked
 
       - name: Build
         run: cargo leptos build
